@@ -66,4 +66,9 @@
         flex-direction: column;
         justify-content: center;
     }
+       
+    .about-section img {
+            max-width: 220px;
+            margin: 0;
+        }
 }
