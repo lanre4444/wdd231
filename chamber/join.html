@@ -39,45 +39,41 @@
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <!-- NOTE: I don't have your actual index.html header markup, only its CSS
-       classes and the IDs common.js expects (#nav-toggle, #primary-nav,
-       #theme-toggle). This reconstructs it from those — swap in your real
-       header.html/partial if it differs, especially the brand logo path. -->
     <header class="site-header">
         <div class="header-inner">
             <a class="brand" href="index.html">
-                <img src="images/favicon.svg" alt="" width="40" height="40">
+                <img src="images/logo.svg" alt="Benin City Chamber of Commerce logo" width="40" height="40" />
                 <span class="brand-text">
-                    <span class="brand-name">Benin City Chamber</span>
-                    <span class="brand-sub">of Commerce</span>
+                    <span class="brand-name">Benin City</span>
+                    <span class="brand-sub">Chamber of Commerce</span>
                 </span>
             </a>
-
+    
             <div class="header-controls">
                 <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"
                     aria-label="Toggle dark mode">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <path
-                            d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4">
-                        </path>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
                     </svg>
                 </button>
-                <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false"
-                    aria-controls="primary-nav" aria-label="Toggle navigation">
+                <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"
+                    aria-label="Toggle navigation menu">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
             </div>
         </div>
-
+    
         <nav id="primary-nav" class="primary-nav" aria-label="Primary">
-            <ul role="list">
+            <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="directory.html">Directory</a></li>
-                <li><a href="join.html" aria-current="page">Join</a></li>
                 <li><a href="discover.html">Discover</a></li>
+                <li><a href="directory.html" aria-current="page">Business Directory</a></li>
+                <li><a href="join.html">Join</a></li>
+                <li><a href="#" class="is-disabled" aria-disabled="true">About</a></li>
+                <li><a href="#" class="is-disabled" aria-disabled="true">Podcast</a></li>
+                <li><a href="#" class="is-disabled" aria-disabled="true">Events</a></li>
             </ul>
         </nav>
     </header>
