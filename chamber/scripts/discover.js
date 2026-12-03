@@ -12,7 +12,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 // Builds the message displayed to the visitor
 function buildMessage(lastVisit, now) {
     // First visit
-    if (!lastVisit) {
+    if (lastVisit === null) {
         return "Welcome! Let us know if you have any questions.";
     }
 
@@ -20,7 +20,7 @@ function buildMessage(lastVisit, now) {
     const elapsed = now - lastVisit;
 
     // The visitor returned in less than one day
-    if (elapsed >= 0 && elapsed < DAY_MS) {
+    if (elapsed < DAY_MS) {
         return "Back so soon! Awesome!";
     }
 
@@ -48,11 +48,16 @@ function showVisitMessage() {
 
     try {
         // Read the previous visit timestamp
-        const saved = Number(localStorage.getItem(STORAGE_KEY));
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const timestamp = saved === null ? NaN : Number(saved);
 
         // Accept only a valid timestamp that is not in the future
-        if (Number.isFinite(saved) && saved > 0 && saved <= now) {
-            lastVisit = saved;
+        if (
+            Number.isFinite(timestamp) &&
+            timestamp > 0 &&
+            timestamp <= now
+        ) {
+            lastVisit = timestamp;
         }
 
         // Save the current visit timestamp
@@ -74,40 +79,61 @@ function showVisitMessage() {
 }
 
 
-// Creates the HTML for one place card
-function cardMarkup(place) {
-    return `
-        <article class="place-card" data-id="${place.id}">
-            <h2>${place.name}</h2>
+// Creates one place card using DOM elements
+function createPlaceCard(place) {
+    const article = document.createElement("article");
+    article.className = "place-card";
+    article.dataset.id = place.id;
 
-            <figure>
-                <img
-                    src="images/discover/${place.image}"
-                    alt="${place.name}"
-                    width="300"
-                    height="200"
-                    loading="lazy"
-                    decoding="async"
-                >
-            </figure>
+    // Place heading
+    const heading = document.createElement("h2");
+    heading.textContent = place.name;
 
-            <address>${place.address}</address>
+    // Place image
+    const figure = document.createElement("figure");
+    const image = document.createElement("img");
 
-            <p>${place.description}</p>
+    image.src = `images/discover/${place.image}`;
+    image.alt = place.name;
+    image.width = 300;
+    image.height = 200;
+    image.loading = "lazy";
+    image.decoding = "async";
 
-            <button
-                type="button"
-                data-id="${place.id}"
-                aria-label="Learn more about ${place.name}"
-            >
-                Learn more
-            </button>
-        </article>
-    `;
+    figure.appendChild(image);
+
+    // Place address
+    const address = document.createElement("address");
+    address.textContent = place.address;
+
+    // Short place description
+    const description = document.createElement("p");
+    description.textContent = place.description;
+
+    // Learn More button
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.id = place.id;
+    button.setAttribute(
+        "aria-label",
+        `Learn more about ${place.name}`
+    );
+    button.textContent = "Learn more";
+
+    // Add all elements to the card
+    article.append(
+        heading,
+        figure,
+        address,
+        description,
+        button
+    );
+
+    return article;
 }
 
 
-// Sets up the Learn More buttons and details dialog
+// Displays the selected place in the details dialog
 function setupDialog(container) {
     const dialog = document.querySelector("#place-dialog");
     const title = document.querySelector("#place-dialog-title");
@@ -120,12 +146,17 @@ function setupDialog(container) {
         return;
     }
 
-    // Listen for clicks on the place cards
+    // Listen for clicks on the Learn More buttons
     container.addEventListener("click", (event) => {
+        // Make sure the clicked target supports closest()
+        if (!(event.target instanceof Element)) {
+            return;
+        }
+
         const button = event.target.closest("button[data-id]");
 
         // Ignore clicks that are not on a Learn More button
-        if (!button) {
+        if (!button || !container.contains(button)) {
             return;
         }
 
@@ -135,15 +166,19 @@ function setupDialog(container) {
         );
 
         if (!place) {
+            console.error("The selected place could not be found.");
             return;
         }
 
-        // Add the selected place information to the dialog
+        // Display the selected place's information
         title.textContent = place.name;
-        text.textContent = place.details;
+        text.textContent =
+            `${place.address}. ${place.description} ${place.details}`;
 
         // Open the dialog
-        dialog.showModal();
+        if (!dialog.open) {
+            dialog.showModal();
+        }
     });
 
     // Close the dialog using its close button
@@ -160,16 +195,35 @@ function setupDialog(container) {
 }
 
 
-// Render the place cards and initialise the page features
-const container = document.querySelector("#places");
+// Renders all place cards and initialises the page
+function displayPlaces() {
+    const container = document.querySelector("#places");
 
-if (container) {
-    container.innerHTML = places.map(cardMarkup).join("");
+    if (!container) {
+        console.error("Places container was not found.");
+        return;
+    }
 
+    // Confirm that the imported data is an array
+    if (!Array.isArray(places) || places.length === 0) {
+        console.error("No place information is available.");
+        return;
+    }
+
+    // Clear existing content before rendering
+    container.replaceChildren();
+
+    // Create and display each place card
+    places.forEach((place) => {
+        const card = createPlaceCard(place);
+        container.appendChild(card);
+    });
+
+    // Activate the Learn More buttons
     setupDialog(container);
-} else {
-    console.error("Places container was not found.");
 }
 
-// Display the visitor's last-visit message
+
+// Initialise the Discover page
+displayPlaces();
 showVisitMessage();
