@@ -1,0 +1,241 @@
+/* =========================================
+   BENIN CITY CHAMBER OF COMMERCE
+   SITE PLAN STYLESHEET
+   ========================================= */
+
+/* 1. General page styling */
+
+body {
+    margin: 0;
+    background-color: #F7F1E4;
+    color: #1B1410;
+    font-family: "Work Sans", -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.heading-example {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+}
+
+/* 2. Header */
+
+header {
+    background-color: #3F4A3D;
+    color: #F7F1E4;
+    padding: 1.5rem 5%;
+    border-bottom: 4px solid #8A4A2B;
+}
+
+.header-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.7rem;
+    line-height: 1.3;
+}
+
+header p {
+    margin: 0.5rem 0 0;
+    color: #F7F1E4;
+}
+
+/* 3. Main content */
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem 5% 2rem;
+}
+
+section {
+    margin-bottom: 2.5rem;
+}
+
+h2 {
+    color: #1B1410;
+    border-bottom: 3px solid #8A4A2B;
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.15rem;
+}
+
+p,
+li {
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+/* 4. Color scheme table */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th,
+td {
+    border: 1px solid #E4D9C6;
+    padding: 0.7rem;
+    text-align: left;
+}
+
+th {
+    background-color: #8A4A2B;
+    color: #F7F1E4;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #E4D9C6;
+}
+
+.swatch {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid #1B1410;
+    margin-right: 0.3rem;
+    vertical-align: middle;
+}
+
+.ink {
+    background-color: #1B1410;
+}
+
+.ivory {
+    background-color: #F7F1E4;
+}
+
+.bronze {
+    background-color: #8A4A2B;
+}
+
+.coral {
+    background-color: #A6231D;
+}
+
+.patina {
+    background-color: #3F4A3D;
+}
+
+.sand {
+    background-color: #E4D9C6;
+}
+
+/* 5. Typography examples */
+
+.font-section {
+    margin-bottom: 1.5rem;
+}
+
+.font-example {
+    padding: 0.8rem 1rem;
+    background-color: #E4D9C6;
+    border-left: 4px solid #8A4A2B;
+    border-radius: 0.25rem;
+}
+
+.heading-example {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.body-example {
+    font-family: "Work Sans", sans-serif;
+}
+
+/* 6. Wireframe images */
+
+.wireframe-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+figure {
+    margin: 0;
+    text-align: center;
+}
+
+figure img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border: 2px solid #1B1410;
+    background-color: #FFFFFF;
+}
+
+figcaption {
+    margin-top: 0.75rem;
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* 7. Footer */
+
+footer {
+    background-color: #3F4A3D;
+    color: #F7F1E4;
+    text-align: center;
+    padding: 1rem 5%;
+    border-top: 4px solid #8A4A2B;
+}
+
+footer p {
+    margin: 0.25rem 0;
+}
+
+/* 8. Accessibility */
+
+a {
+    color: #A6231D;
+}
+
+a:focus-visible {
+    outline: 3px solid #A6231D;
+    outline-offset: 3px;
+}
+
+/* 9. Wider screens */
+
+@media (min-width: 768px) {
+
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    main {
+        padding-top: 2rem;
+    }
+
+    h2 {
+        font-size: 1.7rem;
+    }
+
+    .wireframe-container {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
