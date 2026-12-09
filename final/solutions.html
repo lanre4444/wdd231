@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solutions | Lajotech Solutions Ltd</title>
+    <meta name="description" content="Browse Lajotech software packages for logistics, schools, clinics and hotels.">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles/site.css">
+</head>
+
+<body>
+    <header>
+        <div class="bar">
+            <a class="logo" href="index.html"><img src="images/logo.svg" alt="Lajotech Solutions Ltd home" width="412"
+                    height="124"></a>
+            <button id="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">☰</button>
+            <nav id="nav" aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="solutions.html">Solutions</a>
+                <a class="cta" href="demo.html">Request a demo</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="page-head">
+            <div class="wrap">
+                <p class="eyebrow">Mobile and SaaS packages</p>
+                <h1>Software packages</h1>
+                <p>Browse our packages for daily business work. Shortlist the ones you want and request a demo.</p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="wrap">
+                <div class="toolbar">
+                    <label for="filter">Filter by industry</label>
+                    <select id="filter">
+                        <option>All</option>
+                        <option>Logistics</option>
+                        <option>Schools</option>
+                        <option>Clinics</option>
+                        <option>Hotels</option>
+                        <option>Business</option>
+                    </select>
+                </div>
+                <h2 class="sr-only">Available packages</h2>
+                <div id="list" class="grid"></div>
+            </div>
+        </section>
+        <dialog id="modal" aria-label="Solution details">
+            <div id="modal-body"></div>
+            <button id="close" class="btn">Close</button>
+        </dialog>
+    </main>
+    <footer>
+        <div class="foot">
+            <div>
+                <p class="foot-title">Lajotech Solutions Ltd</p>
+                <p>Innovating technology. Creating opportunities. Delivering value.</p>
+            </div>
+            <div>
+
+                <p><a href="https://www.loom.com/share/87a280439b9b420f8c29bda961b85111" target="_blank" rel="noopener">Project video</a></p>
+            </div>
+            <div>
+                <p class="foot-title">Contact</p>
+                <p><a href="tel:+2347069192134">+234 706 919 2134</a></p>
+                <p>Software, web, mobile and real estate services</p>
+            </div>
+        </div>
+        <p class="copy">&copy; <span id="year"></span> Lajotech Solutions Ltd. All rights reserved.</p>
+    </footer>
+    <script type="module" src="scripts/main.js"></script>
+    <script type="module" src="scripts/menu.js"></script>
+    <script type="module" src="scripts/solutions.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+[
+    {
+        "id": 1,
+        "name": "FleetTrack",
+        "industry": "Logistics",
+        "price": 25000,
+        "platform": "Mobile & Web",
+        "desc": "Live GPS tracking for every vehicle in your fleet."
+    },
+    {
+        "id": 2,
+        "name": "DispatchPro",
+        "industry": "Logistics",
+        "price": 30000,
+        "platform": "Web",
+        "desc": "Assign orders to drivers and follow each delivery."
+    },
+    {
+        "id": 3,
+        "name": "WarehouseSync",
+        "industry": "Logistics",
+        "price": 30000,
+        "platform": "Web",
+        "desc": "Track stock levels across one or many warehouses."
+    },
+    {
+        "id": 4,
+        "name": "DriverApp",
+        "industry": "Logistics",
+        "price": 15000,
+        "platform": "Mobile",
+        "desc": "A simple app for drivers to accept jobs and confirm drops."
+    },
+    {
+        "id": 5,
+        "name": "SchoolDesk",
+        "industry": "Schools",
+        "price": 35000,
+        "platform": "Web",
+        "desc": "Student records, classes and staff in one place."
+    },
+    {
+        "id": 6,
+        "name": "ResultsPortal",
+        "industry": "Schools",
+        "price": 20000,
+        "platform": "Web",
+        "desc": "Enter scores and print report cards in minutes."
+    },
+    {
+        "id": 7,
+        "name": "FeeTrack",
+        "industry": "Schools",
+        "price": 20000,
+        "platform": "Mobile & Web",
+        "desc": "Record school fees and send payment reminders."
+    },
+    {
+        "id": 8,
+        "name": "ParentConnect",
+        "industry": "Schools",
+        "price": 10000,
+        "platform": "Mobile",
+        "desc": "Parents see results, fees and notices on their phones."
+    },
+    {
+        "id": 9,
+        "name": "ClinicBook",
+        "industry": "Clinics",
+        "price": 25000,
+        "platform": "Mobile & Web",
+        "desc": "Online appointments with automatic patient reminders."
+    },
+    {
+        "id": 10,
+        "name": "PatientRecords",
+        "industry": "Clinics",
+        "price": 40000,
+        "platform": "Web",
+        "desc": "Secure digital records for every patient visit."
+    },
+    {
+        "id": 11,
+        "name": "PharmaStock",
+        "industry": "Clinics",
+        "price": 25000,
+        "platform": "Web",
+        "desc": "Keep track of drugs and get low-stock alerts."
+    },
+    {
+        "id": 12,
+        "name": "RoomManager",
+        "industry": "Hotels",
+        "price": 40000,
+        "platform": "Web",
+        "desc": "Bookings, room status and guest billing together."
+    },
+    {
+        "id": 13,
+        "name": "GuestConnect",
+        "industry": "Hotels",
+        "price": 15000,
+        "platform": "Mobile",
+        "desc": "Guests check in and request services from their phones."
+    },
+    {
+        "id": 14,
+        "name": "HousekeepingHub",
+        "industry": "Hotels",
+        "price": 15000,
+        "platform": "Mobile & Web",
+        "desc": "Assign cleaning tasks and see rooms ready in real time."
+    },
+    {
+        "id": 15,
+        "name": "InvoiceEase",
+        "industry": "Business",
+        "price": 10000,
+        "platform": "Mobile & Web",
+        "desc": "Create invoices and receipts for any small business."
+    }
+]
