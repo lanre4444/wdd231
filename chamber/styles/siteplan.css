@@ -1,87 +1,99 @@
-/* =========================================
-   BENIN CITY CHAMBER OF COMMERCE
-   SITE PLAN STYLESHEET
-   ========================================= */
+:root {
+    --forest-green: #2D5A3D;
+    --cream: #F7F3E8;
+    --burnt-orange: #A34B12;
+    --charcoal: #222222;
+    --white: #FFFFFF;
+}
 
-/* 1. General page styling */
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
-    background-color: #F7F1E4;
-    color: #1B1410;
-    font-family: "Work Sans", -apple-system, "Segoe UI", sans-serif;
+    font-family: "Open Sans", Arial, sans-serif;
+    background-color: var(--cream);
+    color: var(--charcoal);
     line-height: 1.6;
 }
 
-h1,
-h2,
-h3,
-.heading-example {
-    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background-color: var(--charcoal);
+    color: var(--white);
+    padding: 0.75rem;
+    z-index: 10;
 }
 
-/* 2. Header */
+.skip-link:focus {
+    top: 0;
+}
 
-header {
-    background-color: #3F4A3D;
-    color: #F7F1E4;
+header,
+footer {
+    background-color: var(--forest-green);
+    color: var(--cream);
     padding: 1.5rem 5%;
-    border-bottom: 4px solid #8A4A2B;
-}
-
-.header-content {
-    max-width: 1000px;
-    margin: 0 auto;
 }
 
 header h1 {
     margin: 0;
-    font-size: 1.7rem;
+    font-family: "Merriweather", Georgia, serif;
+    font-size: 1.6rem;
     line-height: 1.3;
 }
 
-header p {
-    margin: 0.5rem 0 0;
-    color: #F7F1E4;
+footer {
+    text-align: center;
 }
 
-/* 3. Main content */
+footer p {
+    margin: 0;
+}
 
 main {
-    max-width: 900px;
+    max-width: 850px;
     margin: 0 auto;
-    padding: 1rem 5% 2rem;
+    padding: 1rem 5%;
 }
 
 section {
-    margin-bottom: 2.5rem;
+    margin: 2rem 0;
+}
+
+h2,
+h3 {
+    font-family: "Merriweather", Georgia, serif;
+    color: var(--forest-green);
 }
 
 h2 {
-    color: #1B1410;
-    border-bottom: 3px solid #8A4A2B;
-    padding-bottom: 0.4rem;
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
+    border-bottom: 3px solid var(--burnt-orange);
+    padding-bottom: 0.5rem;
+    font-size: 1.35rem;
 }
 
 h3 {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
 }
 
-p,
-li {
-    font-size: 1rem;
-    line-height: 1.7;
+a {
+    color: var(--burnt-orange);
 }
 
-li {
-    margin-bottom: 0.5rem;
+a:hover {
+    text-decoration-thickness: 2px;
 }
 
-/* 4. Color scheme table */
+a:focus-visible {
+    outline: 3px solid var(--burnt-orange);
+    outline-offset: 3px;
+}
 
-.table-container {
+.table-wrapper {
     width: 100%;
     overflow-x: auto;
 }
@@ -89,153 +101,87 @@ li {
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 1rem;
+    margin: 1rem 0;
+}
+
+caption {
+    font-weight: 700;
+    text-align: left;
+    padding: 0.5rem 0;
 }
 
 th,
 td {
-    border: 1px solid #E4D9C6;
-    padding: 0.7rem;
+    border: 1px solid var(--forest-green);
+    padding: 0.65rem;
     text-align: left;
 }
 
 th {
-    background-color: #8A4A2B;
-    color: #F7F1E4;
-}
-
-tbody tr:nth-child(even) {
-    background-color: #E4D9C6;
+    background-color: var(--forest-green);
+    color: var(--cream);
 }
 
 .swatch {
     display: inline-block;
     width: 1rem;
     height: 1rem;
-    border: 1px solid #1B1410;
-    margin-right: 0.3rem;
+    border: 1px solid var(--charcoal);
     vertical-align: middle;
+    margin-right: 0.35rem;
 }
 
-.ink {
-    background-color: #1B1410;
+.green {
+    background-color: var(--forest-green);
 }
 
-.ivory {
-    background-color: #F7F1E4;
+.cream {
+    background-color: var(--cream);
 }
 
-.bronze {
-    background-color: #8A4A2B;
+.orange {
+    background-color: var(--burnt-orange);
 }
 
-.coral {
-    background-color: #A6231D;
+.dark {
+    background-color: var(--charcoal);
 }
 
-.patina {
-    background-color: #3F4A3D;
-}
-
-.sand {
-    background-color: #E4D9C6;
-}
-
-/* 5. Typography examples */
-
-.font-section {
-    margin-bottom: 1.5rem;
-}
-
-.font-example {
-    padding: 0.8rem 1rem;
-    background-color: #E4D9C6;
-    border-left: 4px solid #8A4A2B;
-    border-radius: 0.25rem;
-}
-
-.heading-example {
-    font-family: "Fraunces", Georgia, serif;
-    font-weight: 700;
-    font-size: 1.25rem;
-}
-
-.body-example {
-    font-family: "Work Sans", sans-serif;
-}
-
-/* 6. Wireframe images */
-
-.wireframe-container {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    margin-top: 1.5rem;
+.heading-font {
+    font-family: "Merriweather", Georgia, serif;
 }
 
 figure {
-    margin: 0;
+    margin: 1.5rem 0;
     text-align: center;
 }
 
 figure img {
     display: block;
-    max-width: 100%;
+    width: 100%;
+    max-width: 650px;
     height: auto;
     margin: 0 auto;
-    border: 2px solid #1B1410;
-    background-color: #FFFFFF;
+    border: 1px solid var(--charcoal);
+    background-color: var(--white);
 }
 
 figcaption {
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
     font-style: italic;
-    font-size: 0.9rem;
 }
 
-/* 7. Footer */
-
-footer {
-    background-color: #3F4A3D;
-    color: #F7F1E4;
-    text-align: center;
-    padding: 1rem 5%;
-    border-top: 4px solid #8A4A2B;
-}
-
-footer p {
-    margin: 0.25rem 0;
-}
-
-/* 8. Accessibility */
-
-a {
-    color: #A6231D;
-}
-
-a:focus-visible {
-    outline: 3px solid #A6231D;
-    outline-offset: 3px;
-}
-
-/* 9. Wider screens */
-
-@media (min-width: 768px) {
-
+@media screen and (min-width: 768px) {
     header h1 {
-        font-size: 2.2rem;
+        font-size: 2rem;
     }
 
     main {
         padding-top: 2rem;
+        padding-bottom: 2rem;
     }
 
     h2 {
-        font-size: 1.7rem;
-    }
-
-    .wireframe-container {
-        grid-template-columns: 1fr 1fr;
-        align-items: start;
+        font-size: 1.5rem;
     }
 }
